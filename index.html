@@ -427,8 +427,8 @@
         distanceKm: km,
         tier: selectedTier,
         fare,
-        driverPayout: Math.round(fare * 0.85),
-        platformFee: Math.round(fare * 0.15),
+        driverPayout: Math.round(fare * 0.95),
+        platformFee: Math.round(fare * 0.05),
         paymentMethod: document.getElementById("paymentMethod").value,
         driverId: driver.id,
         status: "DRIVER_EN_ROUTE",
@@ -572,7 +572,7 @@
 
     function driverCommissionDue(driverId) {
       return trips.filter(t => t.driverId === driverId && t.status === "COMPLETED" && !t.commissionSettled)
-        .reduce((sum, t) => sum + Number(t.platformFee || Math.round(t.fare * 0.15)), 0);
+        .reduce((sum, t) => sum + Number(t.platformFee || Math.round(t.fare * 0.05)), 0);
     }
 
     function recordDailyCommissionSettlement() {
