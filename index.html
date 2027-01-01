@@ -412,7 +412,7 @@
 
     function submitRideRequest() {
       const km = Math.max(1, Number(document.getElementById("distanceKm").value) || 1);
-      const rateMap = { CabbyBoda: 45, CabbyGo: 85, CabbyXL: 130 };
+      const rateMap = { CabbyBoda: 150, CabbyGo: 150, CabbyXL: 150 };
       const fare = Math.round(km * (rateMap[selectedTier] || 45));
 
       const driver = drivers.find(d => d.tier === selectedTier && d.available) || drivers[0];
